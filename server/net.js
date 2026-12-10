@@ -52,6 +52,15 @@ export async function geckoCandles(pool, token) {
     .sort((a, b) => a[0] - b[0])
 }
 
+// Token info incl. holder count and top-10 share (no key).
+export async function geckoTokenInfo(mint) {
+  const j = await getJson(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${mint}/info`, {
+    headers: { accept: 'application/json;version=20230302' },
+    tries: 3,
+  })
+  return j?.data?.attributes || null
+}
+
 // ---------- Solana RPC. Helius first when a key is set, then two public endpoints.
 const heliusKey = () => (process.env.HELIUS_API_KEY || '').trim()
 const rpcUrls = () => {
@@ -91,7 +100,7 @@ export async function rpc(method, params, { timeout = 9000 } = {}) {
       }
     }
   }
-  if (process.env.BRIEFED_DEBUG || true) console.warn('rpc failed', method, tried.join(' | '))
+  console.warn('rpc failed', method, tried.join(' | '))
   last.tried = tried
   throw last
 }

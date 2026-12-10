@@ -1,7 +1,7 @@
 // The five BRIEFED tools. Each returns { text, data }: `text` is what the AI reads first,
 // `data` is the full structured answer. Same functions power the MCP server and the /tools playground.
 
-import { dexToken, dexSearch, jupSearch, geckoCandles, rpc, hasHelius, heliusHistory, pool } from './net.js'
+import { dexToken, dexSearch, jupSearch, geckoCandles, geckoTokenInfo, rpc, hasHelius, heliusHistory, pool } from './net.js'
 import { PAIRS } from './pairs.js'
 
 export const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/
@@ -508,9 +508,45 @@ const KNOWN_OWNERS = {
   WLHv2UAZm6z4KyaaELi5pjdbJh6RESMva1Rnn8pJVVh: 'Raydium pool',
 }
 
+// Keyless fallback when no RPC will serve the holder list: holder count and top-10 share from GeckoTerminal.
+async function holdersFromGecko(mint, why) {
+  const info = await geckoTokenInfo(mint)
+  const h = info?.holders
+  const top10 = h?.distribution_percentage?.top_10 != null ? +h.distribution_percentage.top_10 : null
+  if (!h || (top10 == null && h.count == null)) throw new Error(`Holder data isn't available for this coin right now (${why}).`)
+  const dist = h.distribution_percentage || {}
+  const data = {
+    ca: mint,
+    holderCount: h.count ?? null,
+    top10Pct: top10,
+    distribution: dist,
+    holders: [],
+    note: 'Per-wallet list needs a private Solana RPC (Helius); this answer has the holder count and the top-10 share. Buy prices ("who\'s up on you") are coming in MARKUP.',
+    source: 'GeckoTerminal',
+    asOf: new Date().toISOString(),
+  }
+  const parts = Object.entries(dist).map(([k, v]) => `${k.replace('_', '–').replace('top–10', 'top 10')}: ${(+v).toFixed(1)}%`)
+  const text = [
+    `${info.symbol ? '$' + info.symbol + ' · ' : ''}${mint}`,
+    `${h.count != null ? `${(+h.count).toLocaleString('en-US')} holders. ` : ''}${top10 != null ? `Top 10 holders own ${top10.toFixed(1)}% of supply.` : ''}`,
+    parts.length ? `Distribution: ${parts.join(' · ')}` : '',
+    'The wallet-by-wallet list is unavailable right now, so this is the summary.',
+    `Source: GeckoTerminal, ${data.asOf}`,
+  ].filter(Boolean).join('\n')
+  return { text, data }
+}
+
 export async function topHolders({ ca, limit = 10 }) {
   const mint = String(ca || '').trim()
   if (!isCa(mint)) throw new Error('Give the coin\'s contract address (CA).')
+  try {
+    return await topHoldersRpc(mint, limit)
+  } catch (e) {
+    return holdersFromGecko(mint, e.message)
+  }
+}
+
+async function topHoldersRpc(mint, limit) {
   const n = Math.max(1, Math.min(20, +limit || 10))
   const [largest, supply] = await Promise.all([rpc('getTokenLargestAccounts', [mint, { commitment: 'confirmed' }]), rpc('getTokenSupply', [mint])])
   const total = +supply.value.uiAmount || +supply.value.amount / 10 ** supply.value.decimals
