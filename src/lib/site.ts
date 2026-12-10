@@ -14,10 +14,13 @@ export const SITE = {
 }
 
 /** The MCP URL people paste into Claude. Same origin as the site. */
-export const mcpUrl = () =>
-  typeof window !== 'undefined' && !/localhost|127\.0\.0\.1/.test(window.location.host)
+export const mcpUrl = () => {
+  const fixed = (import.meta.env.VITE_MCP_URL || '').trim()
+  if (fixed) return fixed
+  return typeof window !== 'undefined' && !/localhost|127\.0\.0\.1/.test(window.location.host)
     ? `${window.location.origin}/mcp`
     : `https://${SITE.domain}/mcp`
+}
 
 /** Where the /tools playground and live widgets call the tools. */
 export const API_BASE = (import.meta.env.VITE_API_BASE || '').trim() as string

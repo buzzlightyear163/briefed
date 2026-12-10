@@ -11,7 +11,7 @@ import Brand from './pages/Brand'
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
         <Routes>
           <Route element={<SiteLayout />}>
             <Route index element={<Home />} />
