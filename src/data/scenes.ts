@@ -9,6 +9,7 @@ export type Scene = {
   id: string
   tool: ToolName
   chip: string
+  pick: string
   ask: string
   args: Record<string, string | number>
   ms: number
@@ -23,6 +24,7 @@ export const SCENES: Scene[] = [
     id: 'copies',
     tool: 'find_copies',
     chip: 'Find copies',
+    pick: "Who's draining $TWO?",
     ask: "Who's draining $TWO?",
     args: { query: 'TWO' },
     ms: 412,
@@ -41,6 +43,7 @@ export const SCENES: Scene[] = [
     id: 'payouts',
     tool: 'check_payouts',
     chip: 'Check payouts',
+    pick: 'Does it really pay?',
     ask: 'Does this coin really pay holders every hour? Fee wallet 4Rk2…9qLs',
     args: { wallet: '4Rk2…9qLs', promise: 'hourly, 50% of fees' },
     ms: 1180,
@@ -58,6 +61,7 @@ export const SCENES: Scene[] = [
     id: 'stock',
     tool: 'stock_link',
     chip: 'Stock link',
+    pick: 'Memes that follow Nvidia',
     ask: 'Which memes follow Nvidia?',
     args: { query: 'Nvidia' },
     ms: 2240,
@@ -74,6 +78,7 @@ export const SCENES: Scene[] = [
     id: 'snapshot',
     tool: 'coin_snapshot',
     chip: 'Snapshot',
+    pick: 'Snapshot of $TWO',
     ask: 'Snapshot of the original $TWO',
     args: { query: 'Twq8…pump' },
     ms: 380,
@@ -91,6 +96,7 @@ export const SCENES: Scene[] = [
     id: 'holders',
     tool: 'top_holders',
     chip: 'Top holders',
+    pick: 'Who holds $TWO?',
     ask: 'Who holds the most $TWO?',
     args: { ca: 'Twq8…pump', limit: 10 },
     ms: 890,

@@ -1,11 +1,52 @@
 /* BRIEFED additions on top of the Velum system. */
 
 /* ---------- hero */
-.brief-hero { padding-top: 46px; }
-.brief-hero .hero-title { max-width: 15ch; margin-top: 18px; font-size: clamp(40px, 5.6vw, 78px); }
-.brief-hero .mt-6 { margin-top: 18px; }
+.brief-hero { padding-top: 44px; }
+.brief-hero .hero-eyebrow .text-faint { margin: 0 -3px; }
+.brief-hero .hero-title { max-width: 15ch; margin-top: 16px; font-size: clamp(40px, 5.4vw, 74px); }
+.hero-lede { max-width: 50ch; margin-top: 18px; color: var(--muted); font-size: 18px; line-height: 1.55; text-wrap: balance; }
 .brief-hero .composer { margin-top: 26px; }
-.brief-thread { height: 452px; max-height: none; gap: 14px; overflow: hidden; align-content: start; }
+.brief-thread { height: 518px; max-height: none; gap: 14px; overflow: hidden; align-content: start; }
+.sys-line {
+  justify-self: center; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border-radius: 999px;
+  font-size: 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--line);
+}
+.sys-line svg { color: var(--ok); }
+.sys-line b { font-weight: 650; color: var(--fg); letter-spacing: .01em; }
+
+/* steps under the add row */
+.hero-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+.hero-steps li { display: inline-flex; align-items: center; gap: 7px; }
+.hero-steps li + li::before { content: ""; width: 14px; height: 1px; background: var(--line-strong); margin-right: 11px; }
+.hero-steps b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--mist); }
+
+/* question picks inside the composer */
+.composer-picks { display: flex; align-items: center; gap: 10px; padding: 10px 12px 12px 16px; border-top: 1px solid var(--line); background: #fbfcfc; }
+.picks-label { flex: none; font-size: 12px; font-weight: 600; color: var(--faint); }
+.picks { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.pick {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
+  font-size: 13px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); background: linear-gradient(#fff, #eef4f5);
+  box-shadow: var(--tactile); transition: color .15s, border-color .15s, transform .15s;
+}
+.pick:hover { color: var(--fg); border-color: var(--line-strong); }
+.pick:active { transform: scale(.98); }
+.pick.on { color: #fff; border-color: transparent; background: linear-gradient(#2b7685, #1e5a66); box-shadow: var(--tactile-ink); }
+.pick.on svg { color: #fff; }
+
+/* tabs vs one question */
+.tabs-vs { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 28px; font-size: 14px; }
+.tabs-vs-l { color: var(--faint); font-weight: 500; }
+.tabs-vs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tabs-vs li {
+  height: 30px; display: grid; place-items: center; padding: 0 11px; border-radius: 9px 9px 3px 3px; font-size: 12.5px; font-weight: 600;
+  color: var(--faint); background: var(--panel); border: 1px solid var(--line); text-decoration: line-through; text-decoration-color: #c2352b80;
+}
+.tabs-vs li.more { text-decoration: none; }
+.tabs-vs-arrow { color: var(--accent); }
+.tabs-vs-r { font-weight: 700; color: var(--accent); font-size: 15px; }
+.brief-hero .hero-meta { margin-top: 22px; }
+.hero-ca { height: 46px; }
 .st { opacity: 0; transform: translateY(6px); transition: opacity .35s ease-out, transform .35s ease-out; }
 .st.on { opacity: 1; transform: none; }
 .toolcall-slot { min-height: 34px; display: flex; align-items: center; }
@@ -69,7 +110,7 @@
 .ai-src-tool { font-family: var(--font-code), monospace; color: var(--accent); background: var(--mist); padding: 2px 8px; border-radius: 999px; }
 
 /* ---------- add row */
-.hero-add { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.hero-add { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .add-btn {
   display: inline-flex; align-items: center; gap: 7px; height: 46px; padding: 0 20px; border-radius: 999px;
   color: #fff; font-weight: 600; font-size: 15px; background: linear-gradient(#2b7685, #1e5a66);
@@ -95,8 +136,20 @@
 .sources li { width: auto; height: 34px; padding: 0 13px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; }
 
 @media (max-width: 640px) {
-  .brief-hero { padding-top: 32px; }
-  .brief-thread { height: 528px; padding: 14px; gap: 12px; }
+  .brief-hero { padding-top: 30px; }
+  .hero-lede { font-size: 16px; margin-top: 14px; }
+  .brief-thread { height: 604px; padding: 14px; gap: 12px; }
+  .hero-ca { height: 42px; }
+  .hero-steps { flex-wrap: nowrap; white-space: nowrap; }
+  .tabs-vs li.more { display: none; }
+  .hide-sm { display: none; }
+  .composer-picks { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 0 12px; }
+  .picks-label { padding-left: 14px; }
+  .picks { flex-wrap: nowrap; overflow-x: auto; padding: 0 14px 2px; scrollbar-width: none; }
+  .picks::-webkit-scrollbar { display: none; }
+  .hero-steps { gap: 6px 10px; font-size: 13px; }
+  .hero-steps li + li::before { width: 8px; margin-right: 4px; }
+  .tabs-vs-l { width: 100%; text-align: center; }
   .brief-thread .ai-after { display: none; }
   .ai-body { font-size: 14.5px; }
   .toolcall-args { display: none; }
@@ -104,6 +157,6 @@
   .ai-r-l { gap: 2px 8px; }
   .ai-r-l small { display: block; width: 100%; font-size: 11.5px; }
   .hero-add { flex-direction: column; align-items: stretch; width: 100%; }
-  .add-btn, .mcp-url { justify-content: center; }
+  .add-btn, .mcp-url, .hero-ca { justify-content: center; }
   .thread-head > span:first-child { font-size: 12px; }
 }
