@@ -5,6 +5,9 @@ export type ToolName = 'coin_snapshot' | 'find_copies' | 'check_payouts' | 'stoc
 
 export type Row = { label: string; sub?: string; value: string; bar?: number; tone?: 'orig' | 'dim' | 'ok' | 'warn' }
 
+export type Stat = { v: string; l: string }
+export type Split = { label: string; right: string; segs: { pct: number; tone: 'a' | 'b' | 'c' | 'warn' | 'dim'; name?: string }[] }
+
 export type Scene = {
   id: string
   tool: ToolName
@@ -17,11 +20,17 @@ export type Scene = {
   rows: Row[]
   after?: string
   source: string
+  short: string
+  stats: Stat[]
+  split: Split
 }
 
 export const SCENES: Scene[] = [
   {
     id: 'copies',
+    short: 'There are **6 copies** of $TWO. Together they drain **31%** of today’s volume.',
+    stats: [{ v: '6', l: 'Copies found' }, { v: '31.0%', l: 'Volume drained' }, { v: '25h', l: 'Original’s age' }],
+    split: { label: 'Today’s $TWO volume', right: '$7.74M', segs: [{ pct: 69, tone: 'a', name: 'Original' }, { pct: 14.2, tone: 'b', name: 'Copy 1' }, { pct: 9.8, tone: 'c', name: 'Copy 2' }, { pct: 7, tone: 'dim', name: 'Copy 3' }] },
     tool: 'find_copies',
     chip: 'Find copies',
     pick: "Who's draining $TWO?",
@@ -41,6 +50,9 @@ export const SCENES: Scene[] = [
   },
   {
     id: 'payouts',
+    short: '**Yes, it pays as promised.** One payout about every hour, the last one 22 minutes ago.',
+    stats: [{ v: '24', l: 'Payouts in 24h' }, { v: '18.4 SOL', l: 'To 312 wallets' }, { v: '49.9%', l: 'Of fees (50% promised)' }],
+    split: { label: 'Fees that came in', right: '36.9 SOL', segs: [{ pct: 49.9, tone: 'a', name: 'Paid out' }, { pct: 50.1, tone: 'dim', name: 'Kept' }] },
     tool: 'check_payouts',
     chip: 'Check payouts',
     pick: 'Does it really pay?',
@@ -59,6 +71,9 @@ export const SCENES: Scene[] = [
   },
   {
     id: 'stock',
+    short: 'Nvidia trades as **NVDAx**. **$SI** follows it hour by hour; $JENSEN follows 45 minutes late.',
+    stats: [{ v: '61', l: 'Follow score, $SI' }, { v: '45 min', l: 'Lag, $JENSEN' }, { v: '+2.1%', l: 'NVDAx today' }],
+    split: { label: 'Hours $SI moved with the stock', right: '24h', segs: [{ pct: 70, tone: 'a', name: 'Same way' }, { pct: 30, tone: 'dim', name: 'Other way' }] },
     tool: 'stock_link',
     chip: 'Stock link',
     pick: 'Memes that follow Nvidia',
@@ -76,6 +91,9 @@ export const SCENES: Scene[] = [
   },
   {
     id: 'snapshot',
+    short: '$TWO is **25 hours old**, at a **$1.58M** market cap and up 212% today.',
+    stats: [{ v: '$1.58M', l: 'Market cap' }, { v: '$5.34M', l: '24h volume' }, { v: '$96.2K', l: 'Liquidity' }],
+    split: { label: 'Buys vs sells, 24h', right: '34,379 txns', segs: [{ pct: 53.5, tone: 'a', name: 'Buys' }, { pct: 46.5, tone: 'warn', name: 'Sells' }] },
     tool: 'coin_snapshot',
     chip: 'Snapshot',
     pick: 'Snapshot of $TWO',
@@ -94,6 +112,9 @@ export const SCENES: Scene[] = [
   },
   {
     id: 'holders',
+    short: 'The top 10 wallets hold **23.4%** of $TWO. The PumpSwap pool is left out of that.',
+    stats: [{ v: '23.4%', l: 'Top 10 wallets' }, { v: '2,815', l: 'Holders' }, { v: '9.1%', l: 'In the pool' }],
+    split: { label: 'Supply', right: '100%', segs: [{ pct: 23.4, tone: 'a', name: 'Top 10' }, { pct: 21.8, tone: 'b', name: '11 to 40' }, { pct: 54.8, tone: 'dim', name: 'Everyone else' }] },
     tool: 'top_holders',
     chip: 'Top holders',
     pick: 'Who holds $TWO?',
