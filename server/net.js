@@ -67,7 +67,7 @@ const rpcUrls = () => {
   const list = []
   if (process.env.SOLANA_RPC) list.push(process.env.SOLANA_RPC)
   if (heliusKey()) list.push(`https://mainnet.helius-rpc.com/?api-key=${heliusKey()}`)
-  list.push('https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com', 'https://solana.drpc.org')
+  list.push('https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com')
   return list
 }
 export const hasHelius = () => !!heliusKey()
