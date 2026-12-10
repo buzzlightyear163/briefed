@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 
 /** Mini visuals, drawn in SVG so they stay crisp on glass. */
-function CopiesViz() {
+export function CopiesViz() {
   const sats = [
     [26, 22, 0.55],
     [178, 18, 0.4],
@@ -23,7 +23,7 @@ function CopiesViz() {
   )
 }
 
-function PayoutsViz() {
+export function PayoutsViz() {
   const rows = [
     ['0.84 SOL', 0.82],
     ['0.77 SOL', 0.7],
@@ -42,7 +42,7 @@ function PayoutsViz() {
   )
 }
 
-function StockViz() {
+export function StockViz() {
   const stock = 'M4 92 L30 80 L52 86 L76 60 L98 66 L122 44 L146 50 L170 26 L200 18'
   const meme = 'M4 100 L30 94 L52 98 L76 78 L98 84 L122 62 L146 70 L170 44 L200 36'
   return (
@@ -57,7 +57,7 @@ function StockViz() {
   )
 }
 
-function HoldersViz() {
+export function HoldersViz() {
   const bars = [64, 46, 38, 32, 27, 23, 20, 17, 15, 13, 11, 10, 9, 8]
   return (
     <svg viewBox="0 0 204 116" className="viz" aria-hidden="true">
@@ -68,7 +68,7 @@ function HoldersViz() {
   )
 }
 
-function SnapshotViz() {
+export function SnapshotViz() {
   return (
     <div className="viz viz-snap" aria-hidden="true">
       <svg viewBox="0 0 204 52" className="viz-spark">

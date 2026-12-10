@@ -15,7 +15,7 @@ const SIZES: Record<string, [number, number]> = {
 }
 
 /** The B glyph with a glossy ceramic finish. tone: white | petrol | glass */
-function CeramicMark({ size, tone }: { size: number; tone: 'white' | 'petrol' | 'glass' }) {
+export function CeramicMark({ size, tone }: { size: number; tone: 'white' | 'petrol' | 'glass' }) {
   const id = `c${tone}`
   const fill = tone === 'white' ? 'url(#gw)' : tone === 'petrol' ? 'url(#gp)' : 'url(#gg)'
   return (
