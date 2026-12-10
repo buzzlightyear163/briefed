@@ -41,11 +41,13 @@ function CeramicMark({ size, tone }: { size: number; tone: 'white' | 'petrol' | 
           <feSpecularLighting in="b" surfaceScale="11" specularConstant={tone === 'petrol' ? 0.9 : 1.05} specularExponent="26" lightingColor="#ffffff" result="s">
             <feDistantLight azimuth="235" elevation="50" />
           </feSpecularLighting>
-          <feComposite in="s" in2="SourceAlpha" operator="in" result="s2" />
+          <feGaussianBlur in="s" stdDeviation="4.5" result="sb" />
+          <feComposite in="sb" in2="SourceAlpha" operator="in" result="s2" />
           <feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.05" lightingColor="#ffffff" result="d">
             <feDistantLight azimuth="235" elevation="58" />
           </feDiffuseLighting>
-          <feComposite in="d" in2="SourceAlpha" operator="in" result="d2" />
+          <feGaussianBlur in="d" stdDeviation="7" result="db" />
+          <feComposite in="db" in2="SourceAlpha" operator="in" result="d2" />
           <feBlend in="SourceGraphic" in2="d2" mode="multiply" result="sh" />
           <feComposite in="s2" in2="sh" operator="arithmetic" k1="0" k2={tone === 'glass' ? 0.75 : 0.62} k3="1" k4="0" />
         </filter>
