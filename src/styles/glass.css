@@ -627,3 +627,53 @@ html[data-look='dark'] .code-glass { background: rgba(0, 0, 0, 0.38); border: 1p
 .glass-page, .gsec { overflow-x: clip; }
 .dev-main, .play-res, .dev-tool, .tref-r, .watch-window, .vs-card, .how-card { grid-template-columns: minmax(0, 1fr); }
 .dev-sec { min-width: 0; }
+
+/* ===================================================================
+   /brand render page (coin graphics)
+   =================================================================== */
+.brand { position: relative; overflow: hidden; background: var(--g-bg); color: var(--g-fg); }
+.pfp { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+.pfp svg { position: relative; z-index: 2; }
+.pfp-a { background: radial-gradient(120% 95% at 28% 12%, #5fd0da 0%, #2c95a3 38%, #1a6a77 70%, #0f4a55 100%); }
+.pfp-b { background: #061012; }
+.pfp-b .aurora .a1 { width: 700px; height: 600px; right: -5%; top: -10%; }
+.pfp-b .aurora .a2 { width: 620px; height: 520px; right: 30%; top: 45%; }
+.pfp-b .aurora .horizon { bottom: -82%; }
+.pfp-c { background: radial-gradient(120% 95% at 28% 12%, #f8fdfd 0%, #e2f1f3 55%, #c7e2e6 100%); }
+
+.bn { width: 1500px; height: 500px; }
+.bn .aurora .a1 { width: 700px; height: 460px; right: 2%; top: -20%; }
+.bn .aurora .a2 { width: 520px; height: 360px; right: 26%; top: 30%; }
+.bn .aurora .a3 { opacity: 0.35; }
+.bn .aurora .horizon { bottom: -86%; }
+.bn-copy { position: absolute; left: 84px; top: 66px; width: 640px; z-index: 2; }
+.bn-copy .gh-title { font-size: 70px; margin-top: 18px; }
+.bn-panel { position: absolute; right: 72px; top: 52px; width: 600px; z-index: 2; }
+
+.brand-session .session-body { padding: 16px 18px 18px; gap: 12px; }
+.brand-session .session-q { font-size: 15px; }
+
+.ln { width: 1600px; height: 900px; }
+.ln .aurora .a1 { width: 820px; height: 620px; right: 0; top: -6%; }
+.ln .aurora .a2 { width: 640px; height: 480px; right: 24%; top: 46%; }
+.ln .aurora .horizon { bottom: -84%; }
+.ln-copy { position: absolute; left: 100px; top: 120px; width: 760px; z-index: 2; }
+.ln-top { display: flex; align-items: center; gap: 14px; }
+.ln-word { font-family: var(--font-bricolage), sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.04em; }
+.ln-live { margin-left: 8px; display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 16px; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; color: #7fe3b0; background: rgba(127, 227, 176, 0.12); border: 1px solid rgba(127, 227, 176, 0.3); }
+.ln-live i { width: 10px; height: 10px; border-radius: 99px; background: #7fe3b0; box-shadow: 0 0 0 4px rgba(127, 227, 176, 0.2); }
+.ln .gh-title { font-size: 82px; margin-top: 40px; }
+.ln .gh-lede { font-size: 22px; max-width: 32ch; margin-top: 26px; }
+.ln-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; max-width: 780px; }
+.ln-tools code { font-family: var(--font-code), monospace; font-size: 14px; }
+.ln-tools .glass-chip { height: 36px; }
+.ln-panel { position: absolute; right: 90px; top: 196px; width: 620px; z-index: 2; }
+
+.ln.og { width: 1200px; height: 630px; }
+.og .ln-copy { left: 64px; top: 64px; width: 560px; }
+.og .ln-word { font-size: 32px; }
+.og .ln-live { height: 32px; font-size: 14px; }
+.og .gh-title { font-size: 66px; margin-top: 30px; }
+.og .gh-lede { font-size: 18px; margin-top: 18px; }
+.og .ln-tools { display: none; }
+.og .ln-panel { right: 56px; top: 76px; width: 500px; }

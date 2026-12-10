@@ -6,6 +6,7 @@ import Tools from './pages/Tools'
 import Guides from './pages/Guides'
 import Developers from './pages/Developers'
 import NotFound from './pages/NotFound'
+import Brand from './pages/Brand'
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
             <Route path="guides" element={<Guides />} />
             <Route path="developers" element={<Developers />} />
           </Route>
+          <Route path="brand/:kind" element={<Brand />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
