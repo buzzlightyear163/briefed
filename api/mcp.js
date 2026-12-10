@@ -26,7 +26,7 @@ export function GET(request) {
   if ((request.headers.get('accept') || '').includes('text/event-stream')) {
     return json({ jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed. This server is stateless: POST JSON-RPC to this URL.' }, id: null }, 405, { allow: 'POST, OPTIONS' })
   }
-  return json({ server: SERVER_INFO, transport: 'streamable-http', how: 'Add this URL to Claude as a custom connector (Settings → Connectors → Add custom connector).', tools: TOOL_LIST })
+  return json({ server: SERVER_INFO, transport: 'streamable-http', how: 'Add this URL to Claude as a custom connector (Customize → Connectors → Add custom connector).', tools: TOOL_LIST })
 }
 
 export function DELETE() {
