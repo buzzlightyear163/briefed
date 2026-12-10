@@ -72,17 +72,17 @@ function Session({ scene, phase, onPick }: { scene: Scene; phase: number; onPick
             </div>
           ))}
         </div>
-        <div className={`split ${step(phase >= 6)}`}>
-          <div className="split-head">
+        <div className={`vsplit ${step(phase >= 6)}`}>
+          <div className="vsplit-head">
             <span>{scene.split.label}</span>
             <span>{scene.split.right}</span>
           </div>
-          <div className="split-bar">
+          <div className="vsplit-bar">
             {scene.split.segs.map((g) => (
               <i key={g.name} className={`seg ${g.tone}`} style={{ flexBasis: phase >= 6 ? `${g.pct}%` : '0%' }} title={`${g.name} ${g.pct}%`} />
             ))}
           </div>
-          <div className="split-keys">
+          <div className="vsplit-keys">
             {scene.split.segs.map((g) => (
               <span key={g.name}>
                 <i className={`key ${g.tone}`} /> {g.name} <em>{g.pct}%</em>

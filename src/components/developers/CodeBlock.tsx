@@ -3,86 +3,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
 import { SlideTrack } from '../SlideTrack'
 
-type Tab = { label: string; code: string }
+export type Tab = { label: string; code: string }
 
-const SNIPPETS: Record<string, Tab[]> = {
-  quickstart: [
-    {
-      label: 'TypeScript',
-      code: `npm install @velum/sdk
-
-import { Velum } from "@velum/sdk";
-
-const velum = new Velum({
-  apiKey: process.env.VELUM_KEY,
-  mode: "sealed",
-});
-
-const reply = await velum.chat({
-  model: "auto",
-  messages: [{ role: "user", content: "Summarize this report" }],
-});
-
-console.log(reply.text);`,
-    },
-    {
-      label: 'Python',
-      code: `pip install velum
-
-import os
-from velum import Velum
-
-velum = Velum(
-    api_key=os.environ["VELUM_KEY"],
-    mode="sealed",
-)
-
-reply = velum.chat(
-    model="auto",
-    messages=[{"role": "user", "content": "Summarize this report"}],
-)
-
-print(reply.text)`,
-    },
-  ],
-  images: [
-    {
-      label: 'TypeScript',
-      code: `const image = await velum.images.create({
-  prompt: "A quiet mountain lake at sunrise, soft violet tones",
-  size: "1024x1024",
-});
-
-await image.save("lake.png");`,
-    },
-    {
-      label: 'Python',
-      code: `image = velum.images.create(
-    prompt="A quiet mountain lake at sunrise, soft violet tones",
-    size="1024x1024",
-)
-
-image.save("lake.png")`,
-    },
-  ],
-  mcp: [
-    {
-      label: 'mcp.json',
-      code: `{
-  "mcpServers": {
-    "velum": {
-      "command": "npx",
-      "args": ["@velum/mcp"],
-      "env": {
-        "VELUM_KEY": "your-key",
-        "VELUM_MODE": "sealed"
-      }
-    }
-  }
-}`,
-    },
-  ],
-}
 
 function Letters({ text }: { text: string }) {
   return (
@@ -131,8 +53,7 @@ function CopyButton({ label, onClick }: { label: string; onClick: () => void }) 
 }
 
 /** Dark code panel with language tabs and an animated copy button. */
-export function CodeBlock({ id }: { id: keyof typeof SNIPPETS | string }) {
-  const tabs = SNIPPETS[id] ?? SNIPPETS.quickstart
+export function CodeBlock({ tabs }: { tabs: Tab[] }) {
   const [at, setAt] = useState(0)
   const [label, setLabel] = useState('Copy')
   const pre = useRef<HTMLPreElement>(null)
@@ -159,7 +80,7 @@ export function CodeBlock({ id }: { id: keyof typeof SNIPPETS | string }) {
   }
 
   return (
-    <div className="lift mt-8 min-w-0 overflow-hidden rounded-[22px] bg-code-bg">
+    <div className="code-glass lift mt-5 min-w-0 overflow-hidden rounded-[22px] bg-code-bg">
       <div className="flex items-center justify-between gap-3 border-b border-white/8 p-2.5">
         {tabs.length > 1 ? (
           <SlideTrack

@@ -18,7 +18,7 @@ const ITEMS = [
   {
     k: GLYPH.chat,
     q: 'Which AI apps does it work with?',
-    a: 'Claude, as a custom connector: paste the URL once and it’s there in your chats. Any other app that takes a remote MCP URL (Streamable HTTP) works too. A local npx version for Claude Desktop is coming.',
+    a: 'Claude, as a custom connector, on every plan (the Free plan allows one custom connector). Paste the URL once and it’s in your chats. Cursor, Claude Code and other apps that take a remote MCP URL work too. A local npx version is coming.',
   },
   {
     k: GLYPH.research,

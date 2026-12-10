@@ -17,7 +17,7 @@ try {
   const q = new URLSearchParams(location.search).get('look')
   if (q) sessionStorage.setItem('briefed.look', q)
   const look = q || sessionStorage.getItem('briefed.look')
-  if (look === 'dark') document.documentElement.dataset.look = 'dark'
+  document.documentElement.dataset.look = look === 'light' ? 'light' : 'dark'
 } catch {
   /* ignore */
 }
