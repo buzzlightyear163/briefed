@@ -2,38 +2,50 @@ import { useId } from 'react'
 
 type Props = { size?: number; className?: string }
 
-/**
- * Velum brand mark: two veil folds forming a "V", with a sealed dot
- * between them, on a dusk-iris tile.
- */
+/** The BRIEFED glyph: a B that is also a chat bubble, with two text lines as its counters. */
+export function Glyph({ id, color = '#fff' }: { id: string; color?: string }) {
+  return (
+    <>
+      <mask id={`m${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <rect width="64" height="64" fill="#000" />
+        <rect x="15" y="9" width="30" height="21" rx="10.5" fill="#fff" />
+        <rect x="15" y="27" width="34" height="26" rx="13" fill="#fff" />
+        <rect x="15" y="9" width="14" height="44" fill="#fff" />
+        <path d="M15 44 L15 60 L28 52 Z" fill="#fff" />
+        <rect x="25.5" y="17" width="11" height="5" rx="2.5" fill="#000" />
+        <rect x="25.5" y="37.5" width="15" height="5" rx="2.5" fill="#000" />
+      </mask>
+      <rect width="64" height="64" fill={color} mask={`url(#m${id})`} />
+    </>
+  )
+}
+
+/** Brand mark: the glyph on a deep-petrol tile. */
 export function Logo({ size = 28, className }: Props) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} className={className} aria-hidden="true">
       <defs>
-        <radialGradient id={`t${id}`} cx="0.5" cy="0.4" r="0.75">
-          <stop offset="0" stopColor="#3a3354" />
-          <stop offset="1" stopColor="#1f1b2e" />
-        </radialGradient>
-        <linearGradient id={`p${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#eef9fb" />
-          <stop offset="1" stopColor="#4a8c9a" />
+        <linearGradient id={`t${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2b7685" />
+          <stop offset="1" stopColor="#163f48" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="15" fill={`url(#t${id})`} />
-      <g transform="translate(9.6 9.6) scale(0.7)">
-        <path
-          d="M5 11C8 30 20 46 32 57 28.5 44 25.5 27 22 11 16.5 7.5 10 7.5 5 11Z"
-          fill={`url(#p${id})`}
-          fillOpacity="0.85"
-        />
-        <path
-          d="M59 11C56 30 44 46 32 57 35.5 44 38.5 27 42 11 47.5 7.5 54 7.5 59 11Z"
-          fill={`url(#p${id})`}
-          fillOpacity="0.85"
-        />
-        <circle cx="32" cy="15" r="5.2" fill="#eef9fb" />
+      <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" strokeOpacity="0.16" strokeWidth="1.5" />
+      <g transform="translate(10.2 9.4) scale(0.68)">
+        <Glyph id={id} />
       </g>
+    </svg>
+  )
+}
+
+/** Bare glyph, no tile (for inline use on coloured backgrounds). */
+export function Mark({ size = 28, className, color = 'currentColor' }: Props & { color?: string }) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} className={className} aria-hidden="true">
+      <Glyph id={id} color={color} />
     </svg>
   )
 }
@@ -45,7 +57,7 @@ export function Wordmark({ size = 28, light = false }: { size?: number; light?: 
       className={`flex items-center gap-2.5 font-[family-name:var(--font-bricolage)] text-[22px] font-extrabold tracking-[-0.03em] ${light ? 'wordmark-light' : 'text-fg'}`}
     >
       <Logo size={size} className="flex-none" />
-      velum
+      briefed
     </span>
   )
 }

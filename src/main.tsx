@@ -8,6 +8,7 @@ import '@fontsource-variable/inter-tight'
 import '@fontsource/instrument-serif/400-italic.css'
 import './styles/site.css'
 import './styles/app.css'
+import './styles/briefed.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

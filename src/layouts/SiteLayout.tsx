@@ -6,21 +6,17 @@ import { Footer } from './Footer'
 import { useReveal } from '../hooks/useReveal'
 
 const TITLES: Record<string, string> = {
-  '/': 'Velum · Ask anything. Keep it private.',
-  '/agents': 'Agents · Velum',
-  '/onchain': 'Onchain · Velum',
-  '/guides': 'Guides · Velum',
-  '/pricing': 'Pricing · Velum',
-  '/topup': 'Top up credit · Velum',
-  '/developers': 'Developers · Velum',
-  '/access': 'Early access · Velum',
+  '/': 'BRIEFED · Your AI, briefed on the trenches.',
+  '/tools': 'Tools and playground · BRIEFED',
+  '/guides': 'Guides · BRIEFED',
+  '/developers': 'Add to Claude · BRIEFED',
 }
 
 /** Scrolls to #hash targets after navigation, otherwise to the top. */
 export function useScrollRestore() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    document.title = TITLES[pathname] ?? 'Velum'
+    document.title = TITLES[pathname] ?? 'BRIEFED'
     if (hash) {
       const id = decodeURIComponent(hash.slice(1))
       let tries = 0

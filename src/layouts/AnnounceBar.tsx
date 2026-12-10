@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, X } from 'lucide-react'
-import { SITE, STORAGE } from '../lib/site'
+import { STORAGE } from '../lib/site'
 
 export function AnnounceBar() {
   const [open, setOpen] = useState(true)
@@ -24,10 +24,10 @@ export function AnnounceBar() {
           transition={{ duration: 0.25 }}
         >
           <div className="announce-bar-row">
-            <span className="announce-bar-badge">Wave 1</span>
-            <p className="min-w-0 truncate">{SITE.name} opens in waves, and the first invites go out soon.</p>
-            <Link to="/access" className="announce-bar-link group">
-              Join the list <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <span className="announce-bar-badge">v1 live</span>
+            <p className="min-w-0 truncate">Five trench tools for your AI. Free, no key, one URL.</p>
+            <Link to="/developers#add" className="announce-bar-link group">
+              Add to Claude <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
             <button
               type="button"

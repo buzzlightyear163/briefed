@@ -2,38 +2,43 @@ import { useId, useState } from 'react'
 import { LayoutGroup, motion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import { Ico, GLYPH } from '../Ico'
-import { FREE_LIMIT, HOLD, SITE } from '../../lib/site'
+import { SITE } from '../../lib/site'
 
 const ITEMS = [
   {
+    k: GLYPH.mcp,
+    q: `What is ${SITE.name}, exactly?`,
+    a: `An MCP server: a set of tools your AI can call. Add it to Claude with one URL, then ask in plain words. Claude picks the right tool, gets live Solana data and answers with the numbers.`,
+  },
+  {
     k: GLYPH.lock,
-    q: `Can ${SITE.name} read my chats?`,
-    a: 'In Sealed mode, no. Your prompt is encrypted to an attested enclave on your device and the answer comes back encrypted to you. In Ephemeral mode, requests are processed in memory and nothing is stored. Open mode keeps standard logs.',
+    q: 'Do I need a key, an account or a wallet?',
+    a: `No. It's free and needs no key or account. ${SITE.name} only reads public chain and market data. It never asks for a wallet, never signs anything and can't move funds.`,
   },
   {
-    k: GLYPH.image,
-    q: `Can ${SITE.name} make images and videos?`,
-    a: `Yes. Describe what you want and ${SITE.name} creates images, short video clips, voiceovers or music, under the same privacy modes as chat.`,
+    k: GLYPH.chat,
+    q: 'Which AI apps does it work with?',
+    a: 'Claude, as a custom connector: paste the URL once and it’s there in your chats. Any other app that takes a remote MCP URL (Streamable HTTP) works too. A local npx version for Claude Desktop is coming.',
   },
   {
-    k: GLYPH.models,
-    q: 'Which AI models can I use?',
-    a: 'Everyone can use Auto, which picks a light open model for each question. Holders can choose any model: open-weight ones such as Llama, DeepSeek, Qwen and Kimi in every mode, and hosted ones such as GPT, Claude and Gemini in Open mode. The launch lineup may still change.',
+    k: GLYPH.research,
+    q: 'Where do the numbers come from?',
+    a: 'DexScreener for prices, pools and copies. Jupiter for tokenized stocks. GeckoTerminal for price history. Helius and Solana RPC for wallets and holders. Every answer says which source it used and when.',
   },
   {
-    k: GLYPH.holder,
-    q: 'Do I need to hold a token?',
-    a: `Not to start. Without a token you get Auto for free, up to ${FREE_LIMIT}. Hold ${HOLD} in your wallet to unlock every model; use is then paid with credit, from $1.`,
+    k: GLYPH.token,
+    q: 'How does find_copies pick the original?',
+    a: 'The original is the first Solana pair created with that ticker or name. Drain % is the share of the whole group’s 24-hour volume that each copy takes. Copies with no volume today are marked dead.',
   },
   {
-    k: GLYPH.crypto,
-    q: 'Do I need to know anything about crypto?',
-    a: 'No. Chat and Create work for any kind of question. Onchain answers are there when you need them.',
+    k: GLYPH.chat,
+    q: 'Is the chat on this site real?',
+    a: 'No, it’s a scripted example of what Claude does with the tools. A live AI chat on the site is coming. The tools themselves are live: run any of them on the Tools page, no AI needed.',
   },
   {
     k: GLYPH.noTrain,
-    q: 'Is my data used for training?',
-    a: `No. Nothing you send through ${SITE.name} is used to train models, in any mode.`,
+    q: 'Is this financial advice?',
+    a: `No. ${SITE.name} fetches and sums up public data so you can research faster. What you do with it is your call.`,
   },
 ]
 

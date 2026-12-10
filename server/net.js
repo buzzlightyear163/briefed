@@ -58,13 +58,14 @@ const rpcUrls = () => {
   const list = []
   if (process.env.SOLANA_RPC) list.push(process.env.SOLANA_RPC)
   if (heliusKey()) list.push(`https://mainnet.helius-rpc.com/?api-key=${heliusKey()}`)
-  list.push('https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com')
+  list.push('https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com', 'https://solana.drpc.org')
   return list
 }
 export const hasHelius = () => !!heliusKey()
 
 export async function rpc(method, params, { timeout = 9000 } = {}) {
   let last
+  const tried = []
   for (const url of rpcUrls()) {
     for (let i = 0; i < 2; i++) {
       const ctl = new AbortController()
@@ -76,18 +77,22 @@ export async function rpc(method, params, { timeout = 9000 } = {}) {
           body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
           signal: ctl.signal,
         })
-        if (r.status === 429) { last = new Error('Solana RPC rate limit'); await sleep(700 * (i + 1)); continue }
-        if (!r.ok) { last = new Error(`Solana RPC answered ${r.status}`); break }
+        const host = new URL(url).host
+        if (r.status === 429) { last = new Error('Solana RPC rate limit'); tried.push(`${host} 429`); await sleep(700 * (i + 1)); continue }
+        if (!r.ok) { last = new Error(`Solana RPC answered ${r.status}`); tried.push(`${host} ${r.status} ${(await r.text().catch(() => '')).slice(0, 80)}`); break }
         const j = await r.json()
-        if (j.error) { last = new Error(j.error.message || 'Solana RPC error'); break }
+        if (j.error) { last = new Error(j.error.message || 'Solana RPC error'); tried.push(`${host} ${j.error.code}: ${j.error.message}`); break }
         return j.result
       } catch (e) {
         last = e.name === 'AbortError' ? new Error('Solana RPC timed out') : e
+        tried.push(`${new URL(url).host} ${last.message}`)
       } finally {
         clearTimeout(t)
       }
     }
   }
+  if (process.env.BRIEFED_DEBUG || true) console.warn('rpc failed', method, tried.join(' | '))
+  last.tried = tried
   throw last
 }
 

@@ -1,30 +1,36 @@
 /** Central brand config. Change these to rebrand the whole site. */
 export const SITE = {
-  name: 'Velum',
-  wordmark: 'velum',
-  ticker: '$VELUM',
-  domain: 'velum.dev',
-  xHandle: 'askvelum',
-  xUrl: 'https://x.com/askvelum',
-  githubUrl: 'https://github.com',
-  tagline: 'Ask anything. Keep it private.',
+  name: 'BRIEFED',
+  wordmark: 'briefed',
+  ticker: '$BRIEFED',
+  domain: 'briefed-orpin.vercel.app',
+  xHandle: '',
+  xUrl: (import.meta.env.VITE_X_URL || '').trim() as string,
+  githubUrl: 'https://github.com/buzzlightyear163/briefed',
+  tagline: 'Your AI, briefed on the trenches.',
   /** Mint address (CA). VITE_CA overrides it; empty shows "Announced at launch". */
-  ca: (import.meta.env.VITE_CA || '8LGmkLJ4rPuEKrNMwKUd2LTrM1iesiQ8keLtaePNpump').trim() as string,
+  ca: (import.meta.env.VITE_CA || '').trim() as string,
+  platform: 'pump.fun',
 }
 
-export const HOLD = `[N] ${SITE.ticker}`
-export const FREE_LIMIT = '[N] chats a day'
-export const MAX_TOPUP = 200
-export const MIN_TOPUP = 1
-export const TOPUP_PRESETS = [1, 5, 10, 25]
+/** The MCP URL people paste into Claude. Same origin as the site. */
+export const mcpUrl = () =>
+  typeof window !== 'undefined' && !/localhost|127\.0\.0\.1/.test(window.location.host)
+    ? `${window.location.origin}/mcp`
+    : `https://${SITE.domain}/mcp`
+
+/** Where the /tools playground and live widgets call the tools. */
+export const API_BASE = (import.meta.env.VITE_API_BASE || '').trim() as string
+
+export const SOURCES = ['DexScreener', 'Jupiter', 'Helius', 'GeckoTerminal']
 
 export const STORAGE = {
-  announceClosed: 'velum.announce.closed',
-  accessEmail: 'velum.access.email',
-  handoff: 'velum.handoff.v1',
-  chats: 'velum.chats.v1',
-  credit: 'velum.credit.v1',
-  wallet: 'velum.wallet.v1',
+  announceClosed: 'briefed.announce.closed',
+  accessEmail: 'briefed.access.email',
+  handoff: 'briefed.handoff.v1',
+  chats: 'briefed.chats.v1',
+  credit: 'briefed.credit.v1',
+  wallet: 'briefed.wallet.v1',
 }
 
 export const prefersReducedMotion = () =>

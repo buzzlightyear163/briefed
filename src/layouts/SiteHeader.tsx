@@ -3,56 +3,53 @@ import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { ArrowUpRight, Menu, Search, X } from 'lucide-react'
 import { Ico, GLYPH } from '../components/Ico'
-import { Wordmark } from '../components/Logo'
+import { Mark, Wordmark } from '../components/Logo'
 import { CaButton } from '../components/CaButton'
-import { WalletButton } from '../components/wallet/WalletButton'
 import { SearchDialog } from './SearchDialog'
 import { SITE } from '../lib/site'
 
 const CHIPS = [
-  { label: 'Chat', href: '/chat', k: GLYPH.chat },
-  { label: 'Create', href: '/#create', k: GLYPH.image },
-  { label: 'Agents', href: '/agents', k: GLYPH.agent },
-  { label: 'Onchain', href: '/onchain', k: GLYPH.onchain },
+  { label: 'Find copies', href: '/tools#find_copies', k: 19 },
+  { label: 'Check payouts', href: '/tools#check_payouts', k: 38 },
+  { label: 'Stock link', href: '/tools#stock_link', k: 28 },
+  { label: 'Top holders', href: '/tools#top_holders', k: 29 },
 ]
 
 const COLUMNS = [
   {
     title: 'Product',
     links: [
-      { href: '/onchain', label: 'Onchain' },
-      { href: '/agents', label: 'Agents' },
-      { href: '/#models', label: 'Models' },
-      { href: '/#modes', label: 'Privacy modes' },
-      { href: '/#sealed', label: 'How Sealed works' },
-      { href: '/guides', label: 'Guides and videos' },
-      { href: '/pricing', label: 'Pricing' },
-      { href: '/topup', label: 'Top up credit' },
+      { href: '/tools', label: 'All tools' },
+      { href: '/tools#playground', label: 'Playground (live)' },
+      { href: '/guides', label: 'Guides' },
+      { href: '/#coming', label: 'Coming next' },
+      { href: '/#token', label: 'Token' },
+      { href: '/#faq', label: 'FAQ' },
     ],
   },
   {
     title: 'Developers',
     links: [
-      { href: '/developers', label: 'Documentation' },
-      { href: '/developers#quickstart', label: 'API and SDKs' },
-      { href: '/developers#mcp', label: 'MCP tools' },
-      { href: '/developers#modes', label: 'Privacy modes in the API' },
+      { href: '/developers#add', label: 'Add to Claude' },
+      { href: '/developers#desktop', label: 'Claude Desktop config' },
+      { href: '/developers#reference', label: 'Tool reference' },
+      { href: '/developers#http', label: 'Plain HTTP API' },
     ],
   },
 ]
 
 const NAV = [
-  { href: '/agents', label: 'Agents' },
-  { href: '/onchain', label: 'Onchain' },
-  { href: '/#models', label: 'Models' },
-  { href: '/pricing', label: 'Pricing' },
+  { href: '/tools', label: 'Tools' },
+  { href: '/developers', label: 'Developers' },
+  { href: '/guides', label: 'Guides' },
+  { href: '/#faq', label: 'FAQ' },
 ]
 
 const TABS = [
   { label: 'Home', href: '/', k: GLYPH.home },
-  { label: 'Onchain', href: '/onchain', k: GLYPH.onchain },
-  { label: 'Agents', href: '/agents', k: GLYPH.agent },
-  { label: 'Pricing', href: '/pricing', k: GLYPH.tag },
+  { label: 'Tools', href: '/tools', k: GLYPH.mcp },
+  { label: 'Guides', href: '/guides', k: GLYPH.guides },
+  { label: 'Docs', href: '/developers', k: GLYPH.code },
 ]
 
 const spring = { type: 'spring', stiffness: 380, damping: 34 } as const
@@ -83,8 +80,8 @@ function TabBar({ pathname, hidden }: { pathname: string; hidden: boolean }) {
         </nav>
       </LayoutGroup>
       <motion.div whileTap={{ scale: 0.92 }} transition={{ type: 'spring', stiffness: 500, damping: 20 }}>
-        <Link to="/chat" aria-label="Chat" aria-current={pathname === '/chat' ? 'page' : undefined} className="tabbar-chat">
-          <Ico k={GLYPH.chat} size={24} />
+        <Link to="/developers#add" aria-label="Add to Claude" className="tabbar-chat">
+          <Mark size={24} color="#fff" />
         </Link>
       </motion.div>
     </div>
@@ -149,9 +146,8 @@ export function SiteHeader() {
               <Search size={18} />
             </button>
             <CaButton className="max-[1180px]:hidden" />
-            <WalletButton className="max-[860px]:hidden" />
-            <Link to="/chat" className="topbar-cta max-[560px]:hidden">
-              Start chatting
+            <Link to="/developers#add" className="topbar-cta brief-cta max-[560px]:hidden">
+              Add to Claude
             </Link>
             <button
               type="button"
@@ -193,10 +189,10 @@ export function SiteHeader() {
               <div className="topbar-grid">
                 <div className="topbar-col first">
                   <span className="topbar-tile">
-                    <Ico k={GLYPH.lock} size={20} />
+                    <Ico k={GLYPH.mcp} size={20} />
                   </span>
-                  <h4 className="text-[15px] font-semibold">Private AI workspace</h4>
-                  <p className="text-[14px] leading-relaxed text-muted">Chat, create, run agents and read the chain, sealed by default and never used for training.</p>
+                  <h4 className="text-[15px] font-semibold">One MCP server for the trenches</h4>
+                  <p className="text-[14px] leading-relaxed text-muted">Give Claude live Solana tools. Ask about copies, payouts, stock memes and holders instead of opening ten tabs.</p>
                   <div className="mt-1 flex flex-wrap gap-2">
                     {CHIPS.map((c) => (
                       <Link key={c.href} to={c.href} className="topbar-chip" onClick={close}>
@@ -221,27 +217,26 @@ export function SiteHeader() {
                 ))}
                 <div className="topbar-col last">
                   <h4 className="topbar-heading">Featured</h4>
-                  <Link className="topbar-feature group" to="/access" onClick={close}>
+                  <Link className="topbar-feature group" to="/developers#add" onClick={close}>
                     <span>
                       <span className="topbar-badge">
-                        Wave 1 · opening soon <ArrowUpRight size={12} />
+                        v1 live · free <ArrowUpRight size={12} />
                       </span>
-                      <strong className="mt-3 block text-[15px] font-semibold">Get early access</strong>
+                      <strong className="mt-3 block text-[15px] font-semibold">Add BRIEFED to Claude</strong>
                       <span className="mt-1.5 block text-[14px] leading-relaxed text-muted">
-                        Join the list for wave 1 and we’ll send your invite, plus an API key if you need one.
+                        Paste one URL as a custom connector. No key, no account, five tools.
                       </span>
                     </span>
                     <span className="mt-5 inline-flex items-center gap-1 text-[14px] font-semibold text-accent">
-                      Join the list <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+                      See the steps <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </Link>
                 </div>
               </div>
               <div className="topbar-mobile-cta flex flex-col items-stretch gap-2.5">
                 <CaButton className="justify-center" />
-                <WalletButton block />
-                <Link className="topbar-cta w-full justify-center" to="/chat" onClick={close}>
-                  Start chatting
+                <Link className="topbar-cta brief-cta w-full justify-center" to="/developers#add" onClick={close}>
+                  Add to Claude
                 </Link>
               </div>
             </motion.div>

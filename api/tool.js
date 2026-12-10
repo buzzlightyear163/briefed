@@ -22,7 +22,7 @@ export async function GET(request) {
       headers: { ...H, 'cache-control': 'public, s-maxage=30, stale-while-revalidate=120' },
     })
   } catch (e) {
-    return new Response(JSON.stringify({ ok: false, tool: name, error: String(e?.message || e) }), { status: 200, headers: { ...H, 'cache-control': 'no-store' } })
+    return new Response(JSON.stringify({ ok: false, tool: name, error: String(e?.message || e), tried: u.searchParams.get('debug') ? e?.tried : undefined }), { status: 200, headers: { ...H, 'cache-control': 'no-store' } })
   }
 }
 
