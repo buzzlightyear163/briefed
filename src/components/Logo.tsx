@@ -16,8 +16,8 @@ export function Logo({ size = 28, className }: Props) {
           <stop offset="1" stopColor="#1f1b2e" />
         </radialGradient>
         <linearGradient id={`p${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f1effa" />
-          <stop offset="1" stopColor="#8a7fb4" />
+          <stop offset="0" stopColor="#eef9fb" />
+          <stop offset="1" stopColor="#4a8c9a" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="15" fill={`url(#t${id})`} />
@@ -32,7 +32,7 @@ export function Logo({ size = 28, className }: Props) {
           fill={`url(#p${id})`}
           fillOpacity="0.85"
         />
-        <circle cx="32" cy="15" r="5.2" fill="#f1effa" />
+        <circle cx="32" cy="15" r="5.2" fill="#eef9fb" />
       </g>
     </svg>
   )

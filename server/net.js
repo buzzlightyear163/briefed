@@ -25,8 +25,10 @@ export async function getJson(url, { timeout = 9000, headers = {}, tries = 2 } =
 
 // ---------- DexScreener
 const DS = 'https://api.dexscreener.com'
+// Every pool of a token (token-pairs), falling back to the one-pair-per-token endpoint.
 export const dexToken = async (ca) => {
-  const j = await getJson(`${DS}/tokens/v1/solana/${ca}`)
+  let j = await getJson(`${DS}/token-pairs/v1/solana/${ca}`).catch(() => null)
+  if (!Array.isArray(j) || !j.length) j = await getJson(`${DS}/tokens/v1/solana/${ca}`)
   return (Array.isArray(j) ? j : []).filter((p) => p.chainId === 'solana')
 }
 export const dexSearch = async (q) => {

@@ -157,16 +157,19 @@ export async function findCopies({ query }) {
     age: ago(t.createdAt ? now - t.createdAt : null),
     createdAt: t.createdAt ? new Date(t.createdAt).toISOString() : null,
     drainPct: totalVol > 0 ? +((100 * (t.volume24h || 0)) / totalVol).toFixed(1) : 0,
+    dead: (t.volume24h || 0) < 100,
     dexscreener: t.url,
   })
   const copies = list.slice(1).map(row).sort((a, b) => b.volume24h - a.volume24h)
   const drained = totalVol > 0 ? (100 * copies.reduce((s, c) => s + (c.volume24h || 0), 0)) / totalVol : 0
   const youGaveCopy = ref && ref.address !== original.address
+  const active = copies.filter((c) => !c.dead).length
   const data = {
     query: q,
     original: row(original),
     copies,
     copyCount: copies.length,
+    activeCopies: active,
     drainedPct: +drained.toFixed(1),
     youGaveACopy: !!youGaveCopy,
     method:
@@ -175,12 +178,12 @@ export async function findCopies({ query }) {
     asOf: new Date(now).toISOString(),
   }
   const lines = [
-    `"${q}": ${copies.length} cop${copies.length === 1 ? 'y' : 'ies'} found. Copies take ${share(data.drainedPct)} of today's volume; the original keeps ${share(data.original.drainPct)}.`,
+    `"${q}": ${copies.length} cop${copies.length === 1 ? 'y' : 'ies'} found (${active} trading today). Copies take ${share(data.drainedPct)} of today's volume; the original keeps ${share(data.original.drainPct)}.`,
     `Original: $${original.symbol} ${original.address} · created ${data.original.age} ago · MCAP ${usd(original.mcap)} · 24h vol ${usd(original.volume24h)}`,
   ]
   if (youGaveCopy) lines.push(`Note: the CA you gave (${ref.address}) is NOT the original. It came later.`)
   copies.slice(0, 8).forEach((c, i) =>
-    lines.push(`${i + 1}. $${c.symbol} ${c.ca} · drain ${share(c.drainPct)} · 24h vol ${usd(c.volume24h)} · MCAP ${usd(c.marketCap)} · ${c.age} old`),
+    lines.push(`${i + 1}. $${c.symbol} ${c.ca} · drain ${share(c.drainPct)}${c.dead ? ' (dead)' : ''} · 24h vol ${usd(c.volume24h)} · MCAP ${usd(c.marketCap)} · ${c.age} old`),
   )
   if (copies.length > 8) lines.push(`…and ${copies.length - 8} more in the data.`)
   lines.push(`Source: DexScreener, ${data.asOf}`)

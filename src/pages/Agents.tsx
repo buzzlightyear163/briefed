@@ -136,7 +136,7 @@ export default function Agents() {
                 ready on day one.
               </span>
             </h2>
-            <p className="max-w-[46ch] text-[#d4d2e6]">
+            <p className="max-w-[46ch] text-[#cfe5e9]">
               Join the list and set up a brief, a wallet watch or a launch radar the day wave 1 opens.
             </p>
           </div>

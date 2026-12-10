@@ -111,7 +111,7 @@ function CopyButton({ label, onClick }: { label: string; onClick: () => void }) 
       type="button"
       onClick={onClick}
       whileTap={{ scale: 0.97 }}
-      animate={{ backgroundColor: done ? '#514376' : 'rgba(255,255,255,0.08)' }}
+      animate={{ backgroundColor: done ? '#1e5a66' : 'rgba(255,255,255,0.08)' }}
       className="inline-flex h-9 items-center gap-1.5 overflow-hidden rounded-full px-3.5 text-[13px] font-medium text-code-fg"
     >
       <AnimatePresence mode="popLayout" initial={false}>
@@ -171,7 +171,7 @@ export function CodeBlock({ id }: { id: keyof typeof SNIPPETS | string }) {
             items={tabs.map((t) => ({ id: t.label, label: t.label }))}
           />
         ) : (
-          <span className="px-2 text-[13px] font-medium text-[#9e99b6]">{tabs[0].label}</span>
+          <span className="px-2 text-[13px] font-medium text-[#94b5bb]">{tabs[0].label}</span>
         )}
         <CopyButton label={label} onClick={copy} />
       </div>

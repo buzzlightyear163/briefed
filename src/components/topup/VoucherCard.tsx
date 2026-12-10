@@ -95,7 +95,7 @@ export function VoucherCard({ onPay }: { onPay?: (amount: number, token: string)
               <span className="text-night-muted">$</span>
               <span className="sr-only">Custom amount</span>
               <input
-                className="w-full min-w-0 bg-transparent text-white outline-none placeholder:text-[#7f779c] focus-visible:outline-none"
+                className="w-full min-w-0 bg-transparent text-white outline-none placeholder:text-[#50747b] focus-visible:outline-none"
                 inputMode="numeric"
                 placeholder={`Any up to ${MAX_TOPUP}`}
                 value={custom}

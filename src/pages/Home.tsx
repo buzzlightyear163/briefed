@@ -447,25 +447,25 @@ export default function Home() {
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <div className="flex h-[74px] flex-col justify-between rounded-[12px] p-2.5" style={{background: "#b4b1cd", color: "#514376"}}>
+                <div className="flex h-[74px] flex-col justify-between rounded-[12px] p-2.5" style={{background: "#acccd2", color: "#1e5a66"}}>
                   <L n="image" size={16} />
                   <span className="text-[12px] font-medium text-fg/70">
                     Image
                   </span>
                 </div>
-                <div className="flex h-[74px] flex-col justify-between rounded-[12px] p-2.5" style={{background: "#e1e1ef", color: "#8f86b1"}}>
+                <div className="flex h-[74px] flex-col justify-between rounded-[12px] p-2.5" style={{background: "#dfeef1", color: "#528995"}}>
                   <L n="video" size={16} />
                   <span className="text-[12px] font-medium text-fg/70">
                     Clip · 6s
                   </span>
                 </div>
-                <div className="flex h-[74px] flex-col justify-between rounded-[12px] p-2.5" style={{background: "#c5c4dc", color: "#3a3354"}}>
+                <div className="flex h-[74px] flex-col justify-between rounded-[12px] p-2.5" style={{background: "#c0dbe0", color: "#3a3354"}}>
                   <L n="mic" size={16} />
                   <span className="text-[12px] font-medium text-fg/70">
                     Voiceover
                   </span>
                 </div>
-                <div className="flex h-[74px] flex-col justify-between rounded-[12px] p-2.5" style={{background: "#eef1e6", color: "#7e74a4"}}>
+                <div className="flex h-[74px] flex-col justify-between rounded-[12px] p-2.5" style={{background: "#eef1e6", color: "#4a7b85"}}>
                   <L n="sparkles" size={16} />
                   <span className="text-[12px] font-medium text-fg/70">
                     Edit
@@ -966,7 +966,7 @@ export default function Home() {
                   Keep it private.
                 </em>
               </h2>
-              <p className="max-w-[40ch] text-[17px] leading-relaxed text-[#d4d2e6]">
+              <p className="max-w-[40ch] text-[17px] leading-relaxed text-[#cfe5e9]">
                 Chat, create, hand off research and read the chain in one workspace that keeps no copy of what you ask.
               </p>
               <div className="flex flex-wrap gap-2.5">

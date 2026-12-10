@@ -297,7 +297,7 @@ export default function Pricing() {
             <h2 className="font-display text-[clamp(28px,3.4vw,40px)] font-extrabold leading-none tracking-[-0.03em]">
               Bring your whole team.
             </h2>
-            <p className="text-[#d4d2e6]">
+            <p className="text-[#cfe5e9]">
               Shared credit, API keys, MCP tools and dedicated enclaves for companies and builders.
             </p>
           </div>

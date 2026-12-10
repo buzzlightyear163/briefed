@@ -38,7 +38,7 @@ function detectWallets(): DetectedWallet[] {
   const w = window as unknown as Record<string, any>
   const found: DetectedWallet[] = []
   const phantom = w.phantom?.solana ?? (w.solana?.isPhantom ? w.solana : null)
-  if (phantom) found.push({ name: 'Phantom', provider: phantom, color: '#ab9ff2' })
+  if (phantom) found.push({ name: 'Phantom', provider: phantom, color: '#a7dfea' })
   if (w.solflare?.isSolflare) found.push({ name: 'Solflare', provider: w.solflare, color: '#fc7227' })
   const backpack = w.backpack?.solana ?? w.backpack ?? null
   if (backpack?.connect) found.push({ name: 'Backpack', provider: backpack, color: '#e33e3f' })

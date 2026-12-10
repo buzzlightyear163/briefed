@@ -44,8 +44,8 @@ export function SampleLandscape({ prompt }: { prompt: string }) {
     <svg viewBox="0 0 640 400" role="img" aria-label="Sample image" className="block w-full">
       <defs>
         <linearGradient id={`sky${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d5d3e7" />
-          <stop offset="0.5" stopColor="#e9e6ef" />
+          <stop offset="0" stopColor="#d0e6ea" />
+          <stop offset="0.5" stopColor="#e4eff1" />
           <stop offset="1" stopColor="#f7e8cc" />
         </linearGradient>
         <radialGradient id={`glow${id}`}>
@@ -54,20 +54,20 @@ export function SampleLandscape({ prompt }: { prompt: string }) {
           <stop offset="1" stopColor="#f8e3b8" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`far${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b1adcd" />
-          <stop offset="1" stopColor="#d2d0e3" />
+          <stop offset="0" stopColor="#a7cbd3" />
+          <stop offset="1" stopColor="#cde2e6" />
         </linearGradient>
         <linearGradient id={`mid${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#8981ac" />
-          <stop offset="1" stopColor="#adaeca" />
+          <stop offset="0" stopColor="#50848e" />
+          <stop offset="1" stopColor="#a8c9cf" />
         </linearGradient>
         <linearGradient id={`near${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#504b7e" />
-          <stop offset="1" stopColor="#6a6595" />
+          <stop offset="0" stopColor="#315b64" />
+          <stop offset="1" stopColor="#456c74" />
         </linearGradient>
         <linearGradient id={`water${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ced0e4" />
-          <stop offset="1" stopColor="#908ab3" />
+          <stop offset="0" stopColor="#cae3e8" />
+          <stop offset="1" stopColor="#83b1ba" />
         </linearGradient>
         <linearGradient id={`mist${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
