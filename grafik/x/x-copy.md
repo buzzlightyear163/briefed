@@ -3,7 +3,7 @@
 ## Namn, handle, domän
 - Namn: BRIEFED ($BRIEFED) – Your AI, briefed on the trenches.
 - Domän (lediga 10 dec): briefed.fun · usebriefed.app · briefedmcp.com · getbriefed.xyz
-- Handle: @UseBriefed · @BriefedMCP · @GetBriefed · @BriefedAI
+- Handle: @UseBriefedAi (vald) – x.com/UseBriefedAi
 - Visningsnamn: BRIEFED
 - Plats: The trenches
 
@@ -44,7 +44,7 @@ Ten tabs, or one question.
 ```
 CA-svar (123):
 ```text
-CA: [CA]
+CA: 6BBarm2nsFW77aa6pc2cFvqJ6QUGb6J8ufVr24UDpump
 
 The only one. Everything else is a copy, and BRIEFED will tell you which.
 ```
@@ -56,7 +56,7 @@ The trenches, briefed.
 
 One link gives Claude five live Solana tools: copies, payouts, holders, stock memes and snapshots.
 
-CA: [CA]
+CA: 6BBarm2nsFW77aa6pc2cFvqJ6QUGb6J8ufVr24UDpump
 Add it: briefed.fun
 ```
 2. Dag 1–2 – check_payouts på djupet (494) – bifoga skärminspelning av playgrounden

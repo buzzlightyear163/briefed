@@ -4,12 +4,12 @@ export const SITE = {
   wordmark: 'briefed',
   ticker: '$BRIEFED',
   domain: 'briefed-orpin.vercel.app',
-  xHandle: '',
-  xUrl: (import.meta.env.VITE_X_URL || '').trim() as string,
+  xHandle: '@UseBriefedAi',
+  xUrl: (import.meta.env.VITE_X_URL || 'https://x.com/UseBriefedAi').trim() as string,
   githubUrl: 'https://github.com/buzzlightyear163/briefed',
   tagline: 'Your AI, briefed on the trenches.',
-  /** Mint address (CA). VITE_CA overrides it; empty shows "Announced at launch". */
-  ca: (import.meta.env.VITE_CA || '').trim() as string,
+  /** Mint address (CA) on pump.fun. VITE_CA overrides it. */
+  ca: (import.meta.env.VITE_CA || '6BBarm2nsFW77aa6pc2cFvqJ6QUGb6J8ufVr24UDpump').trim() as string,
   platform: 'pump.fun',
 }
 

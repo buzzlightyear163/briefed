@@ -677,3 +677,5 @@ html[data-look='dark'] .code-glass { background: rgba(0, 0, 0, 0.38); border: 1p
 .og .gh-lede { font-size: 18px; margin-top: 18px; }
 .og .ln-tools { display: none; }
 .og .ln-panel { right: 56px; top: 76px; width: 500px; }
+.token-x { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--g-fg); background: var(--g-fill-2); border: 1px solid var(--g-edge); box-shadow: var(--g-inset); }
+.token-x:hover { color: var(--g-accent); }

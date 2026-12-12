@@ -145,6 +145,11 @@ export function SiteHeader() {
             <button type="button" className="topbar-icon" onClick={() => setSearch(true)} aria-label="Search (Ctrl K)" title="Search (Ctrl K)">
               <Search size={18} />
             </button>
+            {SITE.xUrl && (
+              <a href={SITE.xUrl} target="_blank" rel="noopener" className="topbar-icon max-[560px]:hidden" aria-label="BRIEFED on X" title={`${SITE.xHandle} on X`}>
+                <Ico k={51} w={16} h={16} />
+              </a>
+            )}
             <CaButton className="max-[1180px]:hidden" />
             <Link to="/developers#add" className="topbar-cta brief-cta max-[560px]:hidden">
               Add to Claude

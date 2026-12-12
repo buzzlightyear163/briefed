@@ -297,6 +297,11 @@ export function Token() {
                 </span>
               )}
               <CaButton />
+              {SITE.xUrl && (
+                <a className="token-x" href={SITE.xUrl} target="_blank" rel="noopener">
+                  {SITE.xHandle} <ArrowUpRight size={15} />
+                </a>
+              )}
             </div>
           </div>
           <dl className="token-facts">
